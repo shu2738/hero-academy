@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERO · ACADEMY</title>
+<meta name="description" content="HERO · ACADEMY 세계 기록 — 히어로 아카데미, 현역 히어로 팀, 레퀴엠">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: 히어로물 세계 기록 — 밝은 동경과 그 아래의 긴장
+   IDEA: 히어로 협회 방송국의 기록 보드. 위에는 속보 띠, 아래는 아카데미 명부와 팀 명부
+   PICTURE: 가로 키 비주얼(류세아) 위로 큰 작품명, 팀은 색 띠로 구분된 가로 카드
+   COLOUR and TYPE: 거의 검정 바탕, 회백 글자, 히어로 블루 하나 + 팀마다 고유 색 / Oswald + Noto Sans KR
+   LAYOUT: 상단 가로 메뉴 → 히어로 → 속보 띠 → 세계관 → 아카데미 → 현역 팀 탭 → 빌런 → 등급표 */
+:root{color-scheme:dark;--bg:#07080a;--p1:#0f1115;--p2:#14171c;--line:#22262e;--ink:#eceef2;--mute:#8d93a0;--alert:#3d8bff;--g:#3d8bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--alert);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:#07080ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wm{font:700 20px Oswald;letter-spacing:.06em;white-space:nowrap}
+.wm i{font-style:normal;color:var(--alert)}
+header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+header nav a{padding:10px 14px;border-radius:8px;font-size:15px;color:var(--mute);white-space:nowrap}
+header nav a:hover{color:#fff;background:var(--p2)}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img{display:block;width:100%;height:min(78vh,760px);object-fit:cover;object-position:50% 30%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07080a 4%,#07080a00 55%),linear-gradient(270deg,#07080a00 50%,#07080a99);z-index:1}
+.hero .t{position:absolute;z-index:2;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(24px,5vw,60px);max-width:1240px;margin:0 auto}
+.hero h1{margin:0;font:700 clamp(52px,10vw,140px)/.9 Oswald;letter-spacing:.01em;text-transform:uppercase}
+.hero h1 i{font-style:normal;color:var(--alert)}
+.hero p{margin:14px 0 0;color:#cdd1da;max-width:44ch;font-size:17px}
+
+.alert{background:#070c16;border-bottom:1px solid #15284a;overflow:hidden;white-space:nowrap}
+.alert .run{display:inline-flex;gap:48px;padding:12px 0;animation:run 38s linear infinite;font-size:14px;color:#c9d8f3}
+.alert b{color:var(--alert);font-weight:700}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.band{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,96px) max(4vw,16px)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+.sec h2{margin:0;font:700 clamp(34px,5vw,50px)/1.05 Oswald;text-transform:uppercase}
+.sec h2 small{display:block;font:500 16px "Noto Sans KR";color:var(--mute);text-transform:none;margin-top:6px}
+.sec p{margin:0;color:var(--mute);max-width:38ch;text-align:right;font-size:15px}
+.vnote{border-left:3px solid #c23a4c;background:var(--p1);padding:16px 18px;margin:-8px 0 24px;border-radius:0 4px 4px 0}.vnote b{display:block;font-size:18px;margin-bottom:6px;color:#e0566a}.vnote span{color:var(--mute);font-size:15px;line-height:1.7}
+.lore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:36px}
+.lore div{background:var(--p1);border:1px solid var(--line);border-radius:4px;padding:20px 20px 18px;border-top:3px solid var(--alert)}
+.lore b{display:block;font:700 13px Oswald;letter-spacing:.12em;color:var(--alert);margin-bottom:4px}
+.lore h3{margin:0 0 8px;font-size:19px}
+.lore p{margin:0;color:#b8bdc8;font-size:15px;line-height:1.75}
+.wintro{font-size:17px;line-height:1.85;color:#d4d7de;max-width:62ch;margin:0 0 32px}
+.tl{list-style:none;margin:0 0 32px;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--alert)}
+.tl span{display:block;font:700 14px Oswald;letter-spacing:.08em;color:var(--alert)}
+.tl strong{display:block;font-size:16px;margin:2px 0}
+.tl p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.7}
+.classified{border:1px dashed #c23a4c;background:#170b0e;padding:18px 20px;border-radius:4px}
+.classified b{display:block;font:700 14px Oswald;letter-spacing:.14em;color:#e0566a;margin-bottom:6px}
+.classified p{margin:0;color:#c9b3b6;font-size:15px;line-height:1.75}
+
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;width:100%;text-align:left;background:var(--p1);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s,transform .2s;border-top:3px solid var(--g)}
+.card:hover{border-color:var(--g);transform:translateY(-3px)}
+.card .ph{aspect-ratio:1216/832;overflow:hidden;background:#000}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .bd{padding:14px 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.card .nm{font-size:20px;font-weight:900}
+.card .rk{font:700 20px Oswald;color:var(--g);text-align:right}
+.card .sub{color:var(--mute);font-size:13.5px}
+.card .ab{grid-column:1/-1;margin-top:8px;font-size:14px;color:#c9cdd6}
+.card .ab b{color:#fff;font-weight:700}
+.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.lead .bd{align-content:center;padding:28px}
+.lead .nm{font-size:30px}
+.lead .tagline{grid-column:1/-1;color:var(--g);font:700 13px Oswald;letter-spacing:.12em;margin-bottom:6px}
+.sub-h{margin:34px 0 14px;font:700 22px Oswald;letter-spacing:.04em;color:var(--g);text-transform:uppercase}
+.sub-h small{font:500 14px "Noto Sans KR";color:var(--mute);margin-left:10px}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:26px;scrollbar-width:thin}
+.tabs button{flex:none;display:flex;align-items:center;gap:10px;background:var(--p1);border:1px solid var(--line);border-radius:4px;padding:12px 18px;min-height:48px;text-align:left}
+.tabs button .sw{width:12px;height:28px;border-radius:2px;background:var(--c)}
+.tabs button b{display:block;font-size:16px;line-height:1.2}
+.tabs button span{display:block;font:500 12px Oswald;letter-spacing:.1em;color:var(--mute)}
+.tabs button[aria-selected=true]{border-color:var(--c);background:var(--p2)}
+.gi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start;margin-bottom:22px}
+.gi h3{margin:0;font:700 clamp(30px,4vw,44px)/1 Oswald;text-transform:uppercase;color:var(--g)}
+.gi h3 small{display:block;font:900 22px "Noto Sans KR";color:var(--ink);margin-top:8px}
+.gi p{margin:0;color:#c3c7d0}
+.gi .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gi .tg span{font-size:13px;border:1px solid var(--line);padding:3px 10px;border-radius:3px;color:#b8bdc8}
+
+.ranks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.ranks div{padding:18px 16px;border-right:1px solid var(--line);background:var(--p1)}
+.ranks div:last-child{border-right:0}
+.ranks b{display:block;font:700 30px Oswald}
+.ranks div:last-child b{color:var(--alert)}
+.ranks span{color:var(--mute);font-size:14px}
+.note{color:#6f7583;font-size:13px;margin:22px 0 0}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px;padding:30px 16px 40px}
+
+/* 상세 창 — 원본과 달리 이미지를 자르지 않는다: 1216×832 비율 그대로, 화면 높이에 맞춰 통째로 축소 */
+#dlg{position:fixed;inset:0;z-index:40;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+#dlg.on{display:flex}
+#dlg .box{width:min(1100px,100%,calc((100vh - 300px) * 1216 / 832));min-width:min(560px,100%);max-height:94vh;overflow:auto;background:#0c0e11;border:1px solid var(--line);border-top:3px solid var(--g);border-radius:4px}
+#dlg .pic{position:relative;background:#000;aspect-ratio:1216/832;max-height:calc(100vh - 300px);display:flex;justify-content:center}
+#dlg .pic .pv,#dlg .pic .nx{position:absolute;top:0;bottom:0;width:22%;display:flex;align-items:center;padding:0 14px;font-size:30px;color:#fff;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,#0008,#0000)}
+#dlg .pic .pv{left:0;justify-content:flex-start}
+#dlg .pic .nx{right:0;justify-content:flex-end;background:linear-gradient(270deg,#0008,#0000)}
+#dlg .pic:hover .pv,#dlg .pic:hover .nx,#dlg .pic .pv:focus-visible,#dlg .pic .nx:focus-visible{opacity:1}
+#dlg .pic .cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#000a;padding:4px 12px;border-radius:20px;font-size:13px;color:#dfe3ea;pointer-events:none}
+@media(hover:none){#dlg .pic .pv,#dlg .pic .nx{opacity:.7;background:none}}
+#dlg .pic .spr{width:100%;height:100%;background-repeat:no-repeat;background-size:100% 1300%;background-color:#000;touch-action:pan-y}
+#dlg .tx{padding:22px 26px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;position:relative}
+#dlg h4{margin:0;font-size:34px;font-weight:900;line-height:1.1}
+#dlg .meta{color:var(--g);font-size:14px;margin-top:4px}
+#dlg .desc{color:#c9cdd6;margin:14px 0 0}
+#dlg dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;align-content:start}
+#dlg dt{color:var(--mute)}#dlg dd{margin:0}
+#dlg .emos{display:flex;flex-wrap:wrap;gap:6px;padding:12px 26px 0}
+#dlg .emos button{flex:none;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--p1);color:var(--mute);font:500 14px "Noto Sans KR"}
+#dlg .emos button[aria-selected=true]{border-color:var(--g);color:var(--ink)}
+#dlg .x{position:fixed;right:20px;top:20px;width:44px;height:44px;border-radius:50%;background:#000b;border:1px solid #ffffff33;font-size:22px;z-index:41}
+#dlg .nav{display:flex;justify-content:space-between;padding:0 26px 18px;gap:8px}
+#dlg .nav button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;color:var(--mute);font-size:14px}
+#dlg .nav button:hover{color:var(--ink);border-color:var(--g)}
+
+@media(max-width:860px){.lore{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:1fr}.gi{grid-template-columns:1fr}.ranks{grid-template-columns:repeat(3,minmax(0,1fr))}.ranks div:nth-child(3){border-right:0}.ranks div:nth-child(-n+3){border-bottom:1px solid var(--line)}.sec{grid-template-columns:1fr}.sec p{text-align:left}#dlg .box{width:100%;min-width:0}#dlg .pic{max-height:none}}
+@media(max-width:560px){.wm{font-size:17px}header nav a{padding:10px 9px;font-size:14px}.row{gap:10px}.card .nm{font-size:16px}.card .rk{font-size:16px}.card .ab{font-size:12.5px}.card .bd{padding:10px 12px 12px}.hero img{height:62vh}#dlg{padding:0}#dlg .tx{grid-template-columns:1fr;padding:18px}#dlg .emos{padding:10px 18px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="wm" href="#top">HERO <i>·</i> ACADEMY</a>
+  <nav aria-label="메뉴"><a href="#world">세계관</a><a href="#academy">아카데미</a><a href="#teams">히어로</a><a href="#villain">빌런</a><a href="#rank">등급</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <img src="key.webp" alt="아카데미 수석 류세아">
+  <div class="t">
+    <h1>Hero <i>·</i><br>Academy</h1>
+    <p>능력이 곧 면허가 되는 시대. 히어로가 되고 싶다면, 먼저 이 학교를 졸업해야 한다.</p>
+  </div>
+</section>
+
+<div class="alert" aria-label="히어로 속보"><div class="run" id="run"></div></div>
+
+<section class="band" id="world">
+  <div class="sec"><h2>The World<small>세계관</small></h2><p>누구나 능력을 가질 수 있지만, 아무나 히어로가 될 수는 없다.</p></div>
+  <p class="wintro">이십 년 전, 전 세계 아이들 가운데 일부가 동시에 열병을 앓았다. 열이 내린 아이들은 불을 피우고, 얼음을 만들고, 그림자 속을 걸었다. 사람들은 그날을 <b>첫 각성</b>이라 부른다. 능력은 재능이 되었고, 재능은 곧 면허가 필요한 무기가 되었다.</p>
+  <div class="lore">
+    <div><b>AWAKENING</b><h3>각성 — 열병 뒤의 재능</h3><p>능력은 보통 열 살 전후 한 번의 열병과 함께 나타난다. 원리는 아직 밝혀지지 않았다. 같은 능력은 없다고 알려져 있지만, 비슷한 능력끼리 부딪히면 더 강한 쪽이 남는다.</p></div>
+    <div><b>LICENSE</b><h3>히어로 면허 — 싸워도 되는 자격</h3><p>면허 없이 능력으로 싸우는 것은 불법이다. 면허는 히어로 협회가 발급하며, 등급에 따라 출동할 수 있는 사건의 규모가 정해진다.</p></div>
+    <div><b>ACADEMY</b><h3>아카데미 — 면허로 가는 유일한 길</h3><p>협회 직영 히어로 아카데미. 4년 과정을 마친 생도만 면허 심사를 볼 수 있다. 흰 군복과 넥타이 색이 각 생도를 구분한다.</p></div>
+    <div><b>REQUIEM</b><h3>레퀴엠 — 체제를 끝내려는 자들</h3><p>"히어로 체제는 능력자를 등급으로 사고파는 시장이다." 도시를 무너뜨려 협회를 끝내겠다고 선언한 테러 조직. 깨진 왕관이 그들의 표식이다.</p></div>
+  </div>
+  <ol class="tl">
+    <li><span>YEAR 0</span><strong>첫 각성</strong><p>전 세계 동시 열병. 첫 능력자 세대 등장.</p></li>
+    <li><span>YEAR 3</span><strong>히어로 면허제</strong><p>무면허 능력 전투 금지법 시행. 히어로 협회 출범.</p></li>
+    <li><span>YEAR 7</span><strong>히어로 아카데미 개교</strong><p>협회 직영 양성 기관. 첫 입학생 120명 중 졸업생은 31명.</p></li>
+    <li><span>YEAR 12</span><strong>팀 히어로 제도</strong><p>청운대·솔라리스·아이언 하운드가 협회 공인 팀으로 지정된다.</p></li>
+    <li><span>YEAR 18</span><strong>레퀴엠 첫 테러</strong><p>도심 방송탑 붕괴. 현장에서 출동한 히어로 세 명의 능력이 한때 사라졌다는 보고가 남는다.</p></li>
+    <li><span>NOW</span><strong>류세아 입학 3년 차</strong><p>아카데미 역대 최고 점수의 수석이 졸업을 앞두고 있다. 레퀴엠의 다음 목표가 아카데미라는 소문이 돈다.</p></li>
+  </ol>
+  <div class="classified"><b>CLASSIFIED · 열람 제한</b><p>레퀴엠에는 닿기만 해도 상대의 능력을 지우는 자가 있다. 협회는 이 존재를 공식적으로 인정하지 않는다. 코드네임은 <b>널</b>. 지워진 능력이 돌아오지 않은 사례가 한 건 있다.</p></div>
+</section>
+
+<section class="band" id="academy">
+  <div class="sec"><h2>Hero Academy<small>히어로 아카데미 · 히어로과</small></h2><p>흰 군복에 넥타이 색 하나. 졸업할 때까지 그 색이 곧 이름이다.</p></div>
+  <div class="row" id="g-stu" style="--g:#e9eef6"></div>
+  <h3 class="sub-h" style="--g:#c9a36a">Faculty<small>교수진</small></h3>
+  <div class="row" id="g-fac" style="--g:#c9a36a"></div>
+</section>
+
+<section class="band" id="teams">
+  <div class="sec"><h2>Hero Teams<small>현역 히어로 팀</small></h2><p>팀마다 분위기와 엠블럼은 같고, 옷은 저마다 다르다.</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel" role="tabpanel"></div>
+</section>
+
+<section class="band" id="villain">
+  <div class="sec"><h2>Requiem<small>빌런 · 테러 조직 레퀴엠</small></h2><p>깨진 왕관 아래 모인 자들.</p></div>
+  <div class="vnote"><b>“영웅은 등급표가 만든 상품이다.”</b><span>협회의 면허 체제를 부정하는 테러 조직. 방송탑, 협회 지부, 면허 심사장을 골라 무너뜨린다. 수장 퀸의 목적이 정말 체제의 붕괴인지는 아무도 모른다.</span></div>
+  <div class="row" id="g-vill" style="--g:#c23a4c"></div>
+</section>
+
+<section class="band" id="rank">
+  <div class="sec"><h2>Rank<small>히어로 등급</small></h2><p>협회 심사로 매겨지며 매년 다시 측정한다. 생도도 같은 기준으로 잰다.</p></div>
+  <div class="ranks">
+    <div><b>D</b><span>순찰·구조 보조</span></div>
+    <div><b>C</b><span>지역 사건 대응</span></div>
+    <div><b>B</b><span>팀 주력</span></div>
+    <div><b>A</b><span>도시 단위 사건</span></div>
+    <div><b>S</b><span>단독 재난 대응</span></div>
+    <div><b>EX</b><span>국가 전략급. 공식 등록자 없음</span></div>
+  </div>
+  <p class="note">나이·등급·MBTI·소개는 임시로 넣은 설정이에요.</p>
+</section>
+</main>
+<footer>HERO · ACADEMY — 세계 기록</footer>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="d-n">
+  <button class="x" id="d-x" type="button" aria-label="닫기">×</button>
+  <div class="box" id="d-box">
+    <div class="pic"><div id="d-img" class="spr" role="img" aria-label=""></div><button type="button" class="pv" id="d-pv" aria-label="이전 감정">‹</button><button type="button" class="nx" id="d-nx" aria-label="다음 감정">›</button><span class="cap" id="d-cap"></span></div>
+    <div class="emos" id="d-emo" role="tablist" aria-label="감정 이미지"></div>
+    <div class="tx">
+      <div><h4 id="d-n"></h4><div class="meta" id="d-m"></div><p class="desc" id="d-d"></p></div>
+      <dl id="d-dl"></dl>
+    </div>
+    <div class="nav"><button type="button" id="d-prev">← 이전 캐릭터</button><button type="button" id="d-next">다음 캐릭터 →</button></div>
+  </div>
+</div>
+
+<script>
+{
+const G=[
+{k:"seiun",en:"Seiun",ko:"청운대",c:"#5aa9e6",d:"사무라이 컨셉의 기동 팀. 구름 문양 엠블럼 아래, 독·음파·예지로 싸움이 시작되기 전에 끝을 본다.",t:["사무라이","정밀","선제"]},
+{k:"solaris",en:"Solaris",ko:"솔라리스",c:"#f0b84a",d:"아이돌 겸 마법소녀 히어로 팀. 별 엠블럼과 함께 무대에서도 현장에서도 시민을 먼저 웃게 만든다.",t:["아이돌","구조","방어"]},
+{k:"iron",en:"Iron Hound",ko:"아이언 하운드",c:"#e04848",d:"중장갑 메카 돌격 팀. 늑대 엠블럼의 붉은 장갑이 보이면 전선은 이미 앞으로 밀리고 있다.",t:["메카","돌격","전면전"]}];
+const C=[
+{id:"s10",g:"stu",lead:1,n:"류세아",s:"여",a:20,role:"히어로과 3학년 · 수석",rk:"S",mb:"ENFJ",ab:"빛",abd:"빛으로 검을 만들고 주변을 밝힘",tags:["수석","허당"],d:"입학 이래 한 번도 수석을 놓친 적 없는 아카데미의 얼굴. 그런데 계단에서는 자주 넘어진다."},
+{id:"s01",g:"stu",n:"강서린",s:"여",a:20,role:"히어로과 3학년",rk:"A",mb:"ISTJ",ab:"빙결",abd:"주변 온도를 떨어뜨려 얼음 결정을 터뜨림",tags:["쿨데레","과묵한"],d:"말수가 적고 무뚝뚝하지만, 팀원이 다치면 가장 먼저 앞에 선다."},
+{id:"s02",g:"stu",n:"윤채아",s:"여",a:20,role:"히어로과 3학년",rk:"B",mb:"ENTP",ab:"그림자",abd:"그림자를 실체화해 묶거나 그 속으로 이동함",tags:["계략가","웃는 얼굴"],d:"늘 웃고 있지만 무슨 생각인지는 아무도 모른다. 모의전 작전은 대부분 그녀 머리에서 나온다."},
+{id:"s03",g:"stu",n:"백하린",s:"여",a:21,role:"히어로과 3학년",rk:"B",mb:"ESFJ",ab:"치유",abd:"맨손으로 상처를 감싸 빠르게 회복시킴",tags:["다정한","큰언니"],d:"반 전체의 큰언니. 훈련이 끝나면 다친 사람부터 찾아다닌다."},
+{id:"s04",g:"stu",n:"서유나",s:"여",a:20,role:"히어로과 3학년",rk:"C",mb:"INFP",ab:"식물",abd:"땅에서 덩굴과 가시를 키워 상대를 묶음",tags:["소심한","내성적"],d:"말을 더듬고 사람 눈을 잘 못 본다. 그녀의 덩굴은 그녀보다 훨씬 용감하다."},
+{id:"s05",g:"stu",n:"차예린",s:"여",a:20,role:"히어로과 3학년",rk:"A",mb:"ESTJ",ab:"화염",abd:"레이피어에 불꽃을 둘러 찌르고 태움",tags:["오만한","아가씨"],d:"재벌가 막내딸. 1등이 아니면 납득하지 않고, 그래서 늘 세아를 노려본다."},
+{id:"s06",g:"stu",n:"문소이",s:"여",a:21,role:"히어로과 3학년",rk:"A",mb:"INTP",ab:"중력",abd:"손짓 하나로 주변의 무게를 바꿈",tags:["무심한","마이페이스"],d:"수업 시간 대부분을 자면서 보낸다. 실기 점수는 늘 상위권이라 아무도 뭐라 못 한다."},
+{id:"s07",g:"stu",n:"진아라",s:"여",a:21,role:"히어로과 3학년",rk:"B",mb:"ESTP",ab:"경화",abd:"피부를 강철처럼 단단하게 만듦",tags:["전투광","호전적"],d:"모의전 상대가 정해지면 제일 먼저 웃는다. 쌍도끼를 든 채로."},
+{id:"s08",g:"stu",n:"신태오",s:"남",a:21,role:"히어로과 3학년",rk:"B",mb:"ENFP",ab:"환영",abd:"실체 같은 환영과 분신을 만들어 냄",tags:["능글맞은","장난꾸러기"],d:"장난이 일상이지만, 동료가 정말 위험할 땐 누구보다 진지해진다."},
+{id:"s09",g:"stu",n:"권하진",s:"남",a:21,role:"히어로과 3학년",rk:"A",mb:"ISTP",ab:"복제",abd:"눈앞 상대의 능력을 그대로 복제해 사용함",tags:["날라리","천재형"],d:"수업은 빠지고 시험만 본다. 상대 능력을 한 번 보면 그대로 따라 한다."},
+{id:"p01",g:"fac",n:"유한설",s:"여",a:31,role:"히어로과 담당 교수 · 전직 히어로",rk:"S",mb:"INTP",ab:"공간",abd:"공간을 접고 열어 순간 이동하거나 공격을 흘려보냄",tags:["무심한","나른한"],d:"전직 S급 히어로. 커피 없이는 수업을 시작하지 않고, 생도들의 이름은 잘 안 부른다. 그래도 위험한 순간엔 늘 먼저 와 있다."},
+{id:"h01",g:"seiun",lead:1,n:"쿠조 시즈카",s:"여",a:27,role:"청운대 팀장",rk:"S",mb:"ENTP",ab:"독",abd:"부채를 휘둘러 독안개를 퍼뜨림",tags:["나른한","여유로운"],d:"부채로 입을 가리고 웃으면 상대는 이미 숨을 참아야 한다."},
+{id:"h02",g:"seiun",n:"아오바 린",s:"여",a:24,role:"청운대 궁수",rk:"A",mb:"ISTP",ab:"음파",abd:"화살에 음파를 실어 멀리서 꿰뚫음",tags:["과묵한","정확한"],d:"하루에 하는 말이 열 마디를 넘지 않는다. 화살은 한 번도 빗나간 적 없다."},
+{id:"h03",g:"seiun",n:"히라사카 치사토",s:"여",a:23,role:"청운대 분석관",rk:"B",mb:"INTJ",ab:"예지",abd:"몇 초 뒤의 미래를 미리 봄",tags:["분석적","차분한"],d:"안경을 밀어 올리는 순간 작전이 바뀐다. 노트에는 이미 다음 수가 적혀 있다."},
+{id:"h06",g:"solaris",lead:1,n:"마리",s:"여",a:24,role:"솔라리스 리더",rk:"S",mb:"ENFJ",ab:"결계",abd:"빛나는 육각 결계로 시민과 동료를 감쌈",tags:["다정한","리더"],d:"무대 위에서는 리더, 현장에서는 마지막 방패. 그녀가 펼친 결계 안에서 다친 사람은 없다."},
+{id:"h04",g:"solaris",n:"에리",s:"여",a:22,role:"솔라리스 센터",rk:"A",mb:"ESFP",ab:"물",abd:"물줄기를 채찍처럼 휘둘러 묶고 쓸어 냄",tags:["상큼한","센터"],d:"팬서비스 장인. 출동 현장에서도 카메라를 보면 반사적으로 웃는다."},
+{id:"h05",g:"solaris",n:"미유",s:"여",a:21,role:"솔라리스 막내",rk:"B",mb:"ENFP",ab:"바람",abd:"회오리를 일으켜 날아오르고 적을 날려 버림",tags:["장난꾸러기","막내"],d:"리허설은 늘 늦지만, 구조 현장엔 바람을 타고 제일 먼저 도착한다."},
+{id:"h07",g:"iron",lead:1,n:"엘렌 크로포드",s:"여",a:29,role:"아이언 하운드 팀장",rk:"S",mb:"ESTJ",ab:"금속",abd:"금속을 다뤄 대검과 장갑을 만들어 냄",tags:["호탕한","누님"],d:"웃으며 대검을 어깨에 걸치면 팀원들은 그게 돌격 신호인 걸 안다."},
+{id:"h08",g:"iron",n:"니나 볼트",s:"여",a:25,role:"아이언 하운드 돌격대원",rk:"A",mb:"ISTJ",ab:"대지",abd:"땅을 솟구치게 해 방벽을 세우고 적을 가둠",tags:["무뚝뚝","든든한"],d:"말 대신 경례로 대답한다. 거대 방패 뒤가 팀에서 가장 안전한 자리다."},
+{id:"h09",g:"iron",n:"레온 그레이",s:"남",a:30,role:"아이언 하운드 전술가",rk:"A",mb:"INTJ",ab:"자기장",abd:"자기장으로 금속 파편을 띄우고 전류를 흘림",tags:["냉소적","전술가"],d:"팀의 유일한 남자이자 유일하게 작전 회의를 끝까지 듣는 사람."},
+{id:"v01",g:"vil",n:"퀸",s:"여",a:"?",role:"레퀴엠 수장",rk:"S",mb:"INFJ",ab:"정신 지배",abd:"눈을 마주친 상대의 의지를 실처럼 조종함",tags:["우아한","냉혹한"],d:"레퀴엠을 만든 사람. 안대 아래의 눈을 본 히어로 중 원래대로 돌아온 이는 없다."},
+{id:"v02",g:"vil",n:"퓨즈",s:"여",a:"?",role:"레퀴엠 · 폭파 담당",rk:"A",mb:"ESTP",ab:"폭발",abd:"손이 닿은 것을 폭탄으로 바꾸고 원격으로 터뜨림",tags:["폭탄광","천진한"],d:"폭발이 클수록 기분이 좋아진다. 레퀴엠의 테러 현장에는 늘 그녀의 웃음소리가 남는다."},
+{id:"v03",g:"vil",n:"레이스",s:"여",a:"?",role:"레퀴엠 · 암살 담당",rk:"A",mb:"ISTJ",ab:"혈액",abd:"피를 칼날로 굳혀 날리고 조종함",tags:["무표정","암살자"],d:"마스크를 내리는 건 목표가 쓰러진 뒤뿐이다."},
+{id:"v04",g:"vil",n:"널",s:"여",a:"?",role:"레퀴엠 · 비밀 병기",rk:"?",mb:"???",ab:"능력 소거",abd:"닿은 상대의 능력을 한동안 지워 버림",tags:["광기","예측 불가"],d:"협회 기록에는 존재하지 않는 능력자. 웃으면서 손을 뻗는다. 그 손에 닿으면 히어로는 그냥 사람이 된다."}];
+const EM=[["base","기본"],["smile","미소"],["flust","당황"],["sad","슬픔"],["angry","화남"],["q","의문"],["shy","부끄"],["fight","전투"],["hurt","상처"],["fear","두려움"],["disgust","경멸"],["kiss","키스"],["love","애정"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=e=>Math.max(0,EM.findIndex(x=>x[0]===e));
+const sprPos=e=>`0 ${fr(e)*100/(EM.length-1)}%`;
+const age=c=>c.a==="?"?"나이 불명":`${c.a}세`;
+const card=(c,lead,tag)=>`<button type="button" class="card${lead?' lead':''}" data-id="${c.id}"><div class="ph"><img loading="lazy" src="${c.id}_t.webp" alt="${esc(c.n)}"></div><div class="bd">${lead?`<div class="tagline">${tag}</div>`:''}<div class="nm">${esc(c.n)}</div><div class="rk">${esc(c.rk)}</div><div class="sub">${esc(c.role)} · ${esc(c.s)} ${age(c)}</div><div class="sub">${esc(c.mb)}</div><div class="ab"><b>${esc(c.ab)}</b> — ${esc(c.abd)}</div></div></button>`;
+const by=g=>C.filter(c=>c.g===g);
+document.getElementById('g-stu').innerHTML=by('stu').map(c=>card(c,c.lead,'ACADEMY TOP')).join('');
+document.getElementById('g-fac').innerHTML=by('fac').map(c=>card(c)).join('');
+document.getElementById('g-vill').innerHTML=by('vil').map(c=>card(c)).join('');
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+tabs.innerHTML=G.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-k="${g.k}" style="--c:${g.c}"><i class="sw"></i><span><b>${esc(g.ko)}</b><span>${esc(g.en)}</span></span></button>`).join('');
+const show=k=>{const g=G.find(x=>x.k===k);const m=by(k);const L=m.find(c=>c.lead),R=m.filter(c=>!c.lead);
+ panel.style.setProperty('--g',g.c);
+ panel.innerHTML=`<div class="gi"><h3>${esc(g.en)}<small>${esc(g.ko)}</small></h3><div><p>${esc(g.d)}</p><div class="tg">${g.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></div><div class="row">${card(L,1,'TEAM LEADER')}${R.map(c=>card(c)).join('')}</div>`;
+ [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));};
+show('seiun');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+const A=["<b>속보</b> 도심 방송탑 인근 레퀴엠 표식 발견 — 아이언 하운드 출동","<b>공지</b> 히어로 아카데미 3학년 면허 예비 심사 일정 발표","<b>현장</b> 솔라리스, 지하철 붕괴 현장 승객 214명 전원 구조","<b>경보</b> 항만 구역 원인 불명 능력 소실 사고 — 청운대 조사 중","<b>안내</b> 아카데미 모의전 관람석 사전 예약 마감 임박"];
+document.getElementById('run').innerHTML=[...A,...A].map(t=>`<span>${t}</span>`).join('');
+const colorOf=c=>{const g=G.find(x=>x.k===c.g);return g?g.c:c.g==='vil'?'#c23a4c':c.g==='fac'?'#c9a36a':'#e9eef6'};
+const groupName=c=>{const g=G.find(x=>x.k===c.g);return g?g.ko:c.g==='vil'?'레퀴엠':'히어로 아카데미'};
+const dlg=document.getElementById('dlg'),box=document.getElementById('d-box'),im=document.getElementById('d-img'),eb=document.getElementById('d-emo');let last=null,cur=null,list=[];
+let ce='base';const setEmo=k=>{ce=k;const nm=EM.find(e=>e[0]===k)[1];im.style.backgroundPosition=sprPos(k);im.setAttribute('aria-label',`${cur.n} — ${nm}`);document.getElementById('d-cap').textContent=`${nm} · ${EM.findIndex(e=>e[0]===k)+1}/${EM.length}`;eb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.e===k?'true':'false'))};
+const emoStep=d=>{const i=EM.findIndex(e=>e[0]===ce);setEmo(EM[(i+d+EM.length)%EM.length][0])};
+const open=id=>{const c=C.find(x=>x.id===id);if(!c)return;cur=c;list=C.filter(x=>x.g===c.g);box.style.setProperty('--g',colorOf(c));
+ im.style.backgroundImage=`url(${c.id}.webp)`;eb.innerHTML=EM.map(e=>`<button type="button" role="tab" data-e="${e[0]}">${e[1]}</button>`).join('');setEmo('base');
+ document.getElementById('d-n').textContent=c.n;
+ document.getElementById('d-m').textContent=`${groupName(c)} · ${c.role}`;
+ document.getElementById('d-d').textContent=c.d;
+ document.getElementById('d-dl').innerHTML=`<dt>등급</dt><dd>${esc(c.rk)}</dd><dt>성별/나이</dt><dd>${esc(c.s)} / ${age(c)}</dd><dt>MBTI</dt><dd>${esc(c.mb)}</dd><dt>능력</dt><dd>${esc(c.ab)} — ${esc(c.abd)}</dd><dt>성격</dt><dd>${c.tags.map(t=>'#'+esc(t)).join(' ')}</dd>`;
+ dlg.classList.add('on');box.scrollTop=0;document.getElementById('d-x').focus();};
+const step=d=>{const i=list.indexOf(cur);open(list[(i+d+list.length)%list.length].id)};
+const close=()=>{dlg.classList.remove('on');if(last)last.focus()};
+eb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setEmo(b.dataset.e)});
+document.getElementById('d-pv').addEventListener('click',()=>emoStep(-1));
+document.getElementById('d-nx').addEventListener('click',()=>emoStep(1));
+let wl=0;document.querySelector('#dlg .pic').addEventListener('wheel',e=>{e.preventDefault();const t=Date.now();if(t-wl<250)return;wl=t;emoStep((e.deltaY||e.deltaX)>0?1:-1)},{passive:false});
+let sx=null;im.addEventListener('pointerdown',e=>{sx=e.clientX});im.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)emoStep(e.clientX<sx?1:-1);sx=null});
+document.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){last=b;open(b.dataset.id)}});
+document.getElementById('d-x').addEventListener('click',close);
+document.getElementById('d-prev').addEventListener('click',()=>step(-1));
+document.getElementById('d-next').addEventListener('click',()=>step(1));
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.addEventListener('keydown',e=>{if(!dlg.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')emoStep(1);else if(e.key==='ArrowLeft')emoStep(-1);});
+}
+</script>
+</body>
+</html>
