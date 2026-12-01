@@ -211,6 +211,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
   <button class="x" id="d-x" type="button" aria-label="닫기">×</button>
   <div class="box" id="d-box">
     <div class="pic"><div id="d-img" class="spr" role="img" aria-label=""></div><button type="button" class="pv" id="d-pv" aria-label="이전 감정">‹</button><button type="button" class="nx" id="d-nx" aria-label="다음 감정">›</button><span class="cap" id="d-cap"></span></div>
+    <div class="emos" id="d-form" role="tablist" aria-label="변신" style="display:none"></div>
     <div class="emos" id="d-emo" role="tablist" aria-label="감정 이미지"></div>
     <div class="tx">
       <div><h4 id="d-n"></h4><div class="meta" id="d-m"></div><p class="desc" id="d-d"></p></div>
@@ -235,15 +236,16 @@ const C=[
 {id:"s05",g:"stu",n:"차예린",s:"여",a:20,role:"히어로과 3학년",rk:"A",mb:"ESTJ",ab:"화염",abd:"레이피어에 불꽃을 둘러 찌르고 태움",tags:["오만한","아가씨"],d:"재벌가 막내딸. 1등이 아니면 납득하지 않고, 그래서 늘 세아를 노려본다."},
 {id:"s06",g:"stu",n:"문소이",s:"여",a:21,role:"히어로과 3학년",rk:"A",mb:"INTP",ab:"중력",abd:"손짓 하나로 주변의 무게를 바꿈",tags:["무심한","마이페이스"],d:"수업 시간 대부분을 자면서 보낸다. 실기 점수는 늘 상위권이라 아무도 뭐라 못 한다."},
 {id:"s07",g:"stu",n:"진아라",s:"여",a:21,role:"히어로과 3학년",rk:"B",mb:"ESTP",ab:"경화",abd:"피부를 강철처럼 단단하게 만듦",tags:["전투광","호전적"],d:"모의전 상대가 정해지면 제일 먼저 웃는다. 쌍도끼를 든 채로."},
-{id:"s08",g:"stu",n:"신태오",s:"남",a:21,role:"히어로과 3학년",rk:"B",mb:"ENFP",ab:"환영",abd:"실체 같은 환영과 분신을 만들어 냄",tags:["능글맞은","장난꾸러기"],d:"장난이 일상이지만, 동료가 정말 위험할 땐 누구보다 진지해진다."},
+{id:"s08",g:"stu",n:"최건우",s:"남",a:21,role:"히어로과 3학년",rk:"A",mb:"ESFP",ab:"괴력",abd:"맨주먹 한 방으로 벽을 부수는 순수한 힘",tags:["시원시원한","행동파"],d:"생각보다 몸이 먼저 나간다. 뒤끝이 없어서 싸운 상대와도 다음 날이면 웃으며 밥을 먹는다."},
 {id:"s09",g:"stu",n:"권하진",s:"남",a:21,role:"히어로과 3학년",rk:"A",mb:"ISTP",ab:"복제",abd:"눈앞 상대의 능력을 그대로 복제해 사용함",tags:["날라리","천재형"],d:"수업은 빠지고 시험만 본다. 상대 능력을 한 번 보면 그대로 따라 한다."},
+{id:"s11",g:"stu",n:"송다인",s:"여",a:20,role:"히어로과 3학년",rk:"B",mb:"ESTJ",ab:"전격",abd:"손끝에서 번개를 뿜어 상대를 마비시킴",tags:["츤데레","고집쟁이"],d:"칭찬을 들으면 얼굴부터 빨개진다. 아니라고 소리치면서도 도와 달라는 부탁은 한 번도 거절한 적 없다."},
 {id:"p01",g:"fac",n:"유한설",s:"여",a:31,role:"히어로과 담당 교수 · 전직 히어로",rk:"S",mb:"INTP",ab:"공간",abd:"공간을 접고 열어 순간 이동하거나 공격을 흘려보냄",tags:["무심한","나른한"],d:"전직 S급 히어로. 커피 없이는 수업을 시작하지 않고, 생도들의 이름은 잘 안 부른다. 그래도 위험한 순간엔 늘 먼저 와 있다."},
 {id:"h01",g:"seiun",lead:1,n:"쿠조 시즈카",s:"여",a:27,role:"청운대 팀장",rk:"S",mb:"ENTP",ab:"독",abd:"부채를 휘둘러 독안개를 퍼뜨림",tags:["나른한","여유로운"],d:"부채로 입을 가리고 웃으면 상대는 이미 숨을 참아야 한다."},
 {id:"h02",g:"seiun",n:"아오바 린",s:"여",a:24,role:"청운대 궁수",rk:"A",mb:"ISTP",ab:"음파",abd:"화살에 음파를 실어 멀리서 꿰뚫음",tags:["과묵한","정확한"],d:"하루에 하는 말이 열 마디를 넘지 않는다. 화살은 한 번도 빗나간 적 없다."},
 {id:"h03",g:"seiun",n:"히라사카 치사토",s:"여",a:23,role:"청운대 분석관",rk:"B",mb:"INTJ",ab:"예지",abd:"몇 초 뒤의 미래를 미리 봄",tags:["분석적","차분한"],d:"안경을 밀어 올리는 순간 작전이 바뀐다. 노트에는 이미 다음 수가 적혀 있다."},
-{id:"h06",g:"solaris",lead:1,n:"마리",s:"여",a:24,role:"솔라리스 리더",rk:"S",mb:"ENFJ",ab:"결계",abd:"빛나는 육각 결계로 시민과 동료를 감쌈",tags:["다정한","리더"],d:"무대 위에서는 리더, 현장에서는 마지막 방패. 그녀가 펼친 결계 안에서 다친 사람은 없다."},
-{id:"h04",g:"solaris",n:"에리",s:"여",a:22,role:"솔라리스 센터",rk:"A",mb:"ESFP",ab:"물",abd:"물줄기를 채찍처럼 휘둘러 묶고 쓸어 냄",tags:["상큼한","센터"],d:"팬서비스 장인. 출동 현장에서도 카메라를 보면 반사적으로 웃는다."},
-{id:"h05",g:"solaris",n:"미유",s:"여",a:21,role:"솔라리스 막내",rk:"B",mb:"ENFP",ab:"바람",abd:"회오리를 일으켜 날아오르고 적을 날려 버림",tags:["장난꾸러기","막내"],d:"리허설은 늘 늦지만, 구조 현장엔 바람을 타고 제일 먼저 도착한다."},
+{id:"h06",alt:"h06b",g:"solaris",lead:1,n:"마리",s:"여",a:24,role:"솔라리스 리더",rk:"S",mb:"ENFJ",ab:"결계",abd:"빛나는 육각 결계로 시민과 동료를 감쌈",tags:["다정한","리더"],d:"무대 위에서는 리더, 현장에서는 마지막 방패. 그녀가 펼친 결계 안에서 다친 사람은 없다."},
+{id:"h04",alt:"h04b",g:"solaris",n:"에리",s:"여",a:22,role:"솔라리스 센터",rk:"A",mb:"ESFP",ab:"물",abd:"물줄기를 채찍처럼 휘둘러 묶고 쓸어 냄",tags:["상큼한","센터"],d:"팬서비스 장인. 출동 현장에서도 카메라를 보면 반사적으로 웃는다."},
+{id:"h05",alt:"h05b",g:"solaris",n:"미유",s:"여",a:21,role:"솔라리스 막내",rk:"B",mb:"ENFP",ab:"바람",abd:"회오리를 일으켜 날아오르고 적을 날려 버림",tags:["장난꾸러기","막내"],d:"리허설은 늘 늦지만, 구조 현장엔 바람을 타고 제일 먼저 도착한다."},
 {id:"h07",g:"iron",lead:1,n:"엘렌 크로포드",s:"여",a:29,role:"아이언 하운드 팀장",rk:"S",mb:"ESTJ",ab:"금속",abd:"금속을 다뤄 대검과 장갑을 만들어 냄",tags:["호탕한","누님"],d:"웃으며 대검을 어깨에 걸치면 팀원들은 그게 돌격 신호인 걸 안다."},
 {id:"h08",g:"iron",n:"니나 볼트",s:"여",a:25,role:"아이언 하운드 돌격대원",rk:"A",mb:"ISTJ",ab:"대지",abd:"땅을 솟구치게 해 방벽을 세우고 적을 가둠",tags:["무뚝뚝","든든한"],d:"말 대신 경례로 대답한다. 거대 방패 뒤가 팀에서 가장 안전한 자리다."},
 {id:"h09",g:"iron",n:"레온 그레이",s:"남",a:30,role:"아이언 하운드 전술가",rk:"A",mb:"INTJ",ab:"자기장",abd:"자기장으로 금속 파편을 띄우고 전류를 흘림",tags:["냉소적","전술가"],d:"팀의 유일한 남자이자 유일하게 작전 회의를 끝까지 듣는 사람."},
@@ -277,7 +279,7 @@ const dlg=document.getElementById('dlg'),box=document.getElementById('d-box'),im
 let ce='base';const setEmo=k=>{ce=k;const nm=EM.find(e=>e[0]===k)[1];im.style.backgroundPosition=sprPos(k);im.setAttribute('aria-label',`${cur.n} — ${nm}`);document.getElementById('d-cap').textContent=`${nm} · ${EM.findIndex(e=>e[0]===k)+1}/${EM.length}`;eb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.e===k?'true':'false'))};
 const emoStep=d=>{const i=EM.findIndex(e=>e[0]===ce);setEmo(EM[(i+d+EM.length)%EM.length][0])};
 const open=id=>{const c=C.find(x=>x.id===id);if(!c)return;cur=c;list=C.filter(x=>x.g===c.g);box.style.setProperty('--g',colorOf(c));
- im.style.backgroundImage=`url(${c.id}.webp)`;eb.innerHTML=EM.map(e=>`<button type="button" role="tab" data-e="${e[0]}">${e[1]}</button>`).join('');setEmo('base');
+ im.style.backgroundImage=`url(${c.id}.webp)`;const fb=document.getElementById('d-form');if(fb){fb.innerHTML=c.alt?`<button type="button" data-f="${c.id}" aria-selected="true">변신 후</button><button type="button" data-f="${c.alt}" aria-selected="false">변신 전</button>`:'';fb.style.display=c.alt?'flex':'none';}eb.innerHTML=EM.map(e=>`<button type="button" role="tab" data-e="${e[0]}">${e[1]}</button>`).join('');setEmo('base');
  document.getElementById('d-n').textContent=c.n;
  document.getElementById('d-m').textContent=`${groupName(c)} · ${c.role}`;
  document.getElementById('d-d').textContent=c.d;
@@ -285,6 +287,7 @@ const open=id=>{const c=C.find(x=>x.id===id);if(!c)return;cur=c;list=C.filter(x=
  dlg.classList.add('on');box.scrollTop=0;document.getElementById('d-x').focus();};
 const step=d=>{const i=list.indexOf(cur);open(list[(i+d+list.length)%list.length].id)};
 const close=()=>{dlg.classList.remove('on');if(last)last.focus()};
+document.getElementById('d-form')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;im.style.backgroundImage=`url(${b.dataset.f}.webp)`;document.querySelectorAll('#d-form button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));});
 eb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setEmo(b.dataset.e)});
 document.getElementById('d-pv').addEventListener('click',()=>emoStep(-1));
 document.getElementById('d-nx').addEventListener('click',()=>emoStep(1));
