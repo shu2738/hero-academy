@@ -65,7 +65,7 @@ header nav a:hover{color:#fff;background:var(--p2)}
 .classified p{margin:0;color:#c9b3b6;font-size:15px;line-height:1.75}
 
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{display:block;width:100%;text-align:left;background:var(--p1);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s,transform .2s;border-top:3px solid var(--g)}
+.card{display:block;width:100%;padding:0;text-align:left;background:var(--p1);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s,transform .2s;border-top:3px solid var(--g)}
 .card:hover{border-color:var(--g);transform:translateY(-3px)}
 .card .ph{aspect-ratio:1216/832;overflow:hidden;background:#000}
 .card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .5s}
@@ -131,6 +131,88 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
 #dlg .nav button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;color:var(--mute);font-size:14px}
 #dlg .nav button:hover{color:var(--ink);border-color:var(--g)}
 
+
+/* 교육과정 */
+.cur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.cur .sem{background:var(--p1);border:1px solid var(--line);border-radius:4px;padding:20px 20px 8px;border-top:3px solid var(--alert)}
+.cur .sem h3{margin:0 0 12px;font:700 22px Oswald;letter-spacing:.04em;color:var(--alert)}
+.cur .sem h3 small{font:500 14px "Noto Sans KR";color:var(--mute);margin-left:8px}
+.cur ul{list-style:none;margin:0;padding:0}
+.cur li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.cur li:first-child{border-top:0}
+.cur li b{font-weight:700}
+.cur li span{color:#b8bdc8}
+.eval{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.eval div{background:var(--p2);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.eval b{display:block;font-size:16px;margin-bottom:2px}
+.eval span{color:var(--mute);font-size:14px;line-height:1.6;display:block}
+.pen{color:#c9b3b6;font-size:14.5px;border-left:3px solid #c23a4c;padding:8px 14px;background:#170b0e;border-radius:0 4px 4px 0;margin:0 0 34px}
+.intern{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;background:var(--p1);border:1px solid var(--line);border-radius:4px;padding:22px;margin-bottom:34px}
+.intern h3{margin:0 0 8px;font:700 28px Oswald;color:var(--alert)}
+.intern h3 small{display:block;font:900 18px "Noto Sans KR";color:var(--ink);margin-top:4px}
+.intern p{margin:0;color:#c3c7d0;font-size:15px;line-height:1.75}
+.wk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wk li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:var(--p2);border-radius:4px;padding:10px 12px;font-size:15px}
+.wk li b{font:700 16px Oswald;color:var(--alert);letter-spacing:.06em}
+.tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tf span{font-size:13.5px;padding:5px 10px;border-radius:3px;background:var(--p2);border-left:3px solid var(--c)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cal div{background:var(--p1);border:1px solid var(--line);border-radius:4px;padding:14px 16px;min-height:104px}
+.cal div.k{border-color:#3d8bff66;background:#0b1424}
+.cal b{display:block;font:700 22px Oswald;color:var(--alert)}
+.cal strong{display:block;font-size:15px;margin:2px 0 4px}
+.cal span{color:var(--mute);font-size:13.5px;line-height:1.6;display:block}
+.day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 0 34px}
+.day div{padding:14px 14px;background:var(--p1);border-right:1px solid var(--line)}
+.day div:last-child{border-right:0}
+.day b{display:block;font:700 18px Oswald;color:var(--alert)}
+.day span{font-size:14px;color:#c3c7d0}
+.cls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--p1);border:1px solid var(--line);border-left:3px solid #e9eef6;border-radius:0 4px 4px 0;padding:14px 18px;margin:0 0 22px;font-size:15px;color:#c3c7d0}
+.cls b{font:700 26px Oswald;color:#fff}
+/* 지도 */
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:40px}
+.map svg{width:100%;height:auto;display:block;background:#0a0c10;border:1px solid var(--line);border-radius:4px}
+.map .z{cursor:pointer}
+.map .z rect,.map .z ellipse,.map .z path.b{fill:#141922;stroke:#2c3442;stroke-width:2;transition:fill .2s,stroke .2s}
+.map .z:hover rect,.map .z:hover ellipse,.map .z:hover path.b,.map .z:focus-visible rect,.map .z:focus-visible ellipse{fill:#16243a;stroke:#3d8bff}
+.map .z.on rect,.map .z.on ellipse,.map .z.on path.b{fill:#13294a;stroke:#3d8bff;stroke-width:3}
+.map .z:focus{outline:none}
+.map text{font-family:"Noto Sans KR";fill:#dfe3ea;font-size:21px;font-weight:700;pointer-events:none;text-anchor:middle}
+.map text.s{font-size:14px;font-weight:500;fill:#8d93a0}
+.mp{background:var(--p1);border:1px solid var(--line);border-top:3px solid var(--alert);border-radius:4px;overflow:hidden}
+.mp .ph{aspect-ratio:1216/832;background:#000}
+.mp .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mp .sb{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
+.mp .sb button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:4px;color:var(--mute);font-size:14px}
+.mp .sb button[aria-selected=true]{border-color:var(--alert);color:var(--ink)}
+.mp .bd{padding:14px 18px 18px}
+.mp .kk{font:700 12px Oswald;letter-spacing:.14em;color:var(--alert)}
+.mp h3{margin:2px 0 6px;font-size:24px}
+.mp p{margin:0;color:#c3c7d0;font-size:15px;line-height:1.75}
+.city{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pl{display:block;width:100%;padding:0;text-align:left;background:var(--p1);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s,transform .2s}
+.pl:hover{border-color:var(--c,#3d8bff);transform:translateY(-3px)}
+.pl .ph{aspect-ratio:1216/832;overflow:hidden;background:#000}
+.pl .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pl .bd{padding:10px 14px 14px;border-top:3px solid var(--c,#3d8bff)}
+.pl b{display:block;font-size:16px}
+.pl span{display:block;color:var(--mute);font-size:13px;line-height:1.55;margin-top:2px}
+.pl.sec-x{border:1px dashed #c23a4c}.pl.sec-x .ph img{filter:grayscale(.6) brightness(.55)}
+#pv{position:fixed;inset:0;z-index:45;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+#pv.on{display:flex}
+#pv .box{width:min(1000px,100%);max-height:94vh;overflow:auto;background:#0c0e11;border:1px solid var(--line);border-top:3px solid var(--c,#3d8bff);border-radius:4px}
+#pv img{width:100%;display:block;aspect-ratio:1216/832;object-fit:cover}
+#pv .tx{padding:18px 22px 22px}
+#pv h4{margin:0;font-size:28px}
+#pv .k{color:var(--c,#3d8bff);font:700 12px Oswald;letter-spacing:.14em}
+#pv p{margin:8px 0 0;color:#c9cdd6}
+#pv .x{position:fixed;right:20px;top:20px;width:44px;height:44px;border-radius:50%;background:#000b;border:1px solid #ffffff33;font-size:22px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.rules div{background:var(--p1);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.rules b{display:block;font-size:16px;margin-bottom:4px}
+.rules span{color:var(--mute);font-size:14.5px;line-height:1.7}
+@media(max-width:860px){.cur,.intern,.map{grid-template-columns:1fr}.eval,.cal,.city{grid-template-columns:repeat(2,minmax(0,1fr))}.day{grid-template-columns:repeat(2,minmax(0,1fr))}.day div{border-bottom:1px solid var(--line)}.rules{grid-template-columns:1fr}}
+@media(max-width:560px){.cur li{grid-template-columns:1fr;gap:2px}.cal,.city{grid-template-columns:1fr 1fr}.eval{grid-template-columns:1fr}}
 @media(max-width:860px){.lore{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:1fr}.gi{grid-template-columns:1fr}.ranks{grid-template-columns:repeat(3,minmax(0,1fr))}.ranks div:nth-child(3){border-right:0}.ranks div:nth-child(-n+3){border-bottom:1px solid var(--line)}.sec{grid-template-columns:1fr}.sec p{text-align:left}#dlg .box{width:100%;min-width:0}#dlg .pic{max-height:none}}
 @media(max-width:560px){.wm{font-size:17px}header nav a{padding:10px 9px;font-size:14px}.row{gap:10px}.card .nm{font-size:16px}.card .rk{font-size:16px}.card .ab{font-size:12.5px}.card .bd{padding:10px 12px 12px}.hero img{height:62vh}#dlg{padding:0}#dlg .tx{grid-template-columns:1fr;padding:18px}#dlg .emos{padding:10px 18px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -139,7 +221,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
 <body>
 <header><div class="in">
   <a class="wm" href="#top">HERO <i>·</i> ACADEMY</a>
-  <nav aria-label="메뉴"><a href="#world">세계관</a><a href="#academy">아카데미</a><a href="#teams">히어로</a><a href="#villain">빌런</a><a href="#rank">등급</a></nav>
+  <nav aria-label="메뉴"><a href="#world">세계관</a><a href="#academy">아카데미</a><a href="#curriculum">교육과정</a><a href="#map">지도</a><a href="#teams">히어로</a><a href="#villain">빌런</a><a href="#rank">등급</a></nav>
 </div></header>
 
 <main id="top">
@@ -168,16 +250,104 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
     <li><span>YEAR 7</span><strong>히어로 아카데미 개교</strong><p>협회 직영 양성 기관. 첫 입학생 120명 중 졸업생은 31명.</p></li>
     <li><span>YEAR 12</span><strong>팀 히어로 제도</strong><p>청운대·솔라리스·아이언 하운드가 협회 공인 팀으로 지정된다.</p></li>
     <li><span>YEAR 18</span><strong>레퀴엠 첫 테러</strong><p>도심 방송탑 붕괴. 현장에서 출동한 히어로 세 명의 능력이 한때 사라졌다는 보고가 남는다.</p></li>
-    <li><span>NOW</span><strong>류세아 입학 1년 차</strong><p>아카데미 역대 최고 점수로 입학한 수석이 첫 학기를 보내고 있다. 레퀴엠의 다음 목표가 아카데미라는 소문이 돈다.</p></li>
+    <li><span>YEAR 20 · NOW</span><strong>히어로과 신입생 입학</strong><p>3월 2일, 아카데미 역대 최고 점수의 수석 류세아를 포함한 히어로과 신입생 12명이 입학한다. 입학식이 끝나자마자 훈련장에서 입학 모의전이 열린다. 레퀴엠의 다음 목표가 아카데미라는 소문이 돈다.</p></li>
   </ol>
   <div class="classified"><b>CLASSIFIED · 열람 제한</b><p>레퀴엠에는 닿기만 해도 상대의 능력을 지우는 자가 있다. 협회는 이 존재를 공식적으로 인정하지 않는다. 코드네임은 <b>널</b>. 지워진 능력이 돌아오지 않은 사례가 한 건 있다. 폐쇄된 협회 산하 연구소의 피험자 명단에서 같은 얼굴이 확인되었다는 미확인 보고가 있다.</p></div>
 </section>
 
 <section class="band" id="academy">
   <div class="sec"><h2>Hero Academy<small>히어로 아카데미 · 히어로과</small></h2><p>흰 군복에 넥타이 색 하나. 졸업할 때까지 그 색이 곧 이름이다.</p></div>
+  <div class="cls"><b>1학년 · 12명</b><span>히어로과 신입생은 열두 명. 열한 명의 동기와, 열두 번째 자리의 당신. 담당은 유한설 교수 한 명이다.</span></div>
+  <div class="day">
+    <div><b>07:00</b><span>점호 · 아침 구보</span></div>
+    <div><b>09:00</b><span>이론 수업 (강의실)</span></div>
+    <div><b>13:30</b><span>실기 수업 (훈련장)</span></div>
+    <div><b>19:00</b><span>자율 훈련 · 훈련장 개방</span></div>
+    <div><b>22:00</b><span>통금 점호 · 주말엔 외출 가능</span></div>
+  </div>
   <div class="row" id="g-stu" style="--g:#e9eef6"></div>
   <h3 class="sub-h" style="--g:#c9a36a">Faculty<small>교수진</small></h3>
   <div class="row" id="g-fac" style="--g:#c9a36a"></div>
+</section>
+
+
+<section class="band" id="curriculum">
+  <div class="sec"><h2>Curriculum<small>1학년 교육과정</small></h2><p>교내 능력 사용은 훈련장과 실기 시간에만. 어기면 벌점이다.</p></div>
+  <div class="cur">
+    <div class="sem"><h3>1st Term<small>1학기 · 3월~7월</small></h3><ul>
+      <li><b>능력학 Ⅰ</b><span>각성 원리, 출력 측정, 폭주했을 때 대처하는 법</span></li>
+      <li><b>능력 제어 실습</b><span>출력 조절과 지속 시간 늘리기</span></li>
+      <li><b>협회법 · 히어로 윤리</b><span>면허, 출동 범위, 무력 사용 기준</span></li>
+      <li><b>구조 실무 Ⅰ</b><span>응급처치, 대피 유도, 붕괴 현장 진입</span></li>
+      <li><b>대인 전투 기초</b><span>능력 없이 맨손과 무기로 싸우는 법</span></li>
+      <li><b>2인 팀 전술</b><span>모의전의 기본 단위. 파트너는 매달 바뀐다</span></li>
+      <li><b>체력 단련</b><span>매일 아침 구보. 예외 없음</span></li>
+    </ul></div>
+    <div class="sem"><h3>2nd Term<small>2학기 · 9월~12월</small></h3><ul>
+      <li><b>능력 응용</b><span>지형 활용, 동료 능력과의 연계기</span></li>
+      <li><b>구조 실무 Ⅱ</b><span>대형 재난 시뮬레이션</span></li>
+      <li><b>사건 분석</b><span>실제 출동 기록을 놓고 토론한다</span></li>
+      <li><b>3인 팀 전술</b><span>현역 팀 편성을 본뜬 실전 연습</span></li>
+      <li><b>시민 · 언론 대응</b><span>카메라 앞에서 히어로답게 말하는 법</span></li>
+    </ul></div>
+  </div>
+  <h3 class="sub-h">Evaluation<small>평가</small></h3>
+  <div class="eval">
+    <div><b>중간 · 기말</b><span>이론과 실기를 함께 본다</span></div>
+    <div><b>실전 모의전</b><span>1:1, 2인 1조, 3인 1조. 대진은 게시판에 먼저 뜬다</span></div>
+    <div><b>공개 시연회</b><span>협회·언론·현역 팀 앞에서 하는 실기. 인턴 배정에 반영</span></div>
+    <div><b>인턴 평가서</b><span>팀장이 쓰는 평가. 졸업 후 팀 지명까지 따라간다</span></div>
+  </div>
+  <p class="pen">점수로 반 순위가 매겨지고, 낮으면 유급. 벌점 30점이면 근신, 50점이면 퇴학 심사.</p>
+  <div class="intern">
+    <div><h3>Internship<small>8월 · 현역 팀 인턴 한 달</small></h3><p>여름방학 대신, 생도는 현역 히어로 팀에 들어가 4주 동안 함께 활동한다. 7월 기말 뒤 성적과 적성, 팀의 요청으로 배정되며 한 팀에 2~4명. 지원은 받지만 성적이 낮으면 원하지 않는 팀에 갈 수도 있다. 인턴 완장과 임시 허가증을 받고, 팀장의 지휘 아래에서만 능력을 쓴다.</p>
+      <div class="tf"><span style="--c:#5aa9e6">청운대 — 정찰·분석, 그리고 시험</span><span style="--c:#f0b84a">솔라리스 — 구조·시민·카메라</span><span style="--c:#e04848">아이언 하운드 — 최전선과 레퀴엠 대응</span></div></div>
+    <ol class="wk">
+      <li><b>WEEK 1</b><span>적응과 잡무. 팀의 하루를 따라다닌다</span></li>
+      <li><b>WEEK 2</b><span>순찰과 구조 보조</span></li>
+      <li><b>WEEK 3</b><span>실제 출동에 동행한다</span></li>
+      <li><b>WEEK 4</b><span>제한된 단독 임무. 마지막 날 팀장 평가서</span></li>
+    </ol>
+  </div>
+  <h3 class="sub-h">Year 1 Calendar<small>각성 20년 학사 일정</small></h3>
+  <div class="cal">
+    <div class="k"><b>3월</b><strong>입학 · 입학 모의전</strong><span>입학식 날 1:1 모의전. 셋째 주 첫 2인 1조 실전 모의전</span></div>
+    <div><b>4월</b><strong>현역 팀 견학</strong><span>하루 견학과 구조 실습</span></div>
+    <div class="k"><b>5월</b><strong>중간평가 · 공개 시연회</strong><span>협회·언론·현역 팀 앞에서 2인 1조 시연</span></div>
+    <div class="k"><b>6월</b><strong>각성제</strong><span>첫 각성 기념 축제. 시민에게 개방된다</span></div>
+    <div><b>7월</b><strong>기말평가 · 인턴 배정</strong><span>배정 결과는 게시판에 붙는다</span></div>
+    <div class="k"><b>8월</b><strong>현역 팀 인턴</strong><span>여름방학 대신 한 달</span></div>
+    <div><b>9월</b><strong>2학기 · 등급 재측정</strong><span>협회 심사. 오르기는 매우 어렵다</span></div>
+    <div><b>10월</b><strong>합동 구조 훈련</strong><span>협회와 함께 재난 현장을 재현한다</span></div>
+    <div><b>11월</b><strong>실전 종합 평가</strong><span>1년 동안 배운 것을 한 번에</span></div>
+    <div class="k"><b>12월</b><strong>학년말 평가 · 진급 심사</strong><span>유급과 진급이 갈린다</span></div>
+    <div><b>1~2월</b><strong>겨울방학</strong><span>희망자는 단기 인턴</span></div>
+    <div><b>2학년~</b><strong>이야기 속에서</strong><span>2학년부터의 과정은 플레이하며 정해진다</span></div>
+  </div>
+  <p class="note">일정은 이야기에 따라 당겨지거나 밀리고, 레퀴엠 사건으로 중단될 수도 있다. 공지는 아카데미 알림에 먼저 뜬다.</p>
+</section>
+
+<section class="band" id="map">
+  <div class="sec"><h2>Map<small>아카데미 · 도시 지도</small></h2><p>건물을 누르면 그곳의 모습과 쓰임이 보인다.</p></div>
+  <div class="map">
+    <svg viewBox="0 0 800 560" role="group" aria-label="히어로 아카데미 캠퍼스 지도">
+      <defs><pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#141820" stroke-width="1"/></pattern></defs>
+      <rect x="0" y="0" width="800" height="560" fill="url(#gr)"/>
+      <rect x="30" y="30" width="740" height="470" rx="18" fill="none" stroke="#2a3140" stroke-width="3" stroke-dasharray="10 8"/>
+      <path d="M400 500 V300 M400 300 H250 M400 300 H600" stroke="#1f2633" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <g fill="#14301f" opacity=".9"><circle cx="90" cy="460" r="16"/><circle cx="125" cy="472" r="12"/><circle cx="700" cy="455" r="15"/><circle cx="735" cy="470" r="11"/><circle cx="520" cy="430" r="13"/><circle cx="290" cy="430" r="13"/></g>
+      <g class="z" tabindex="0" role="button" data-z="main" aria-label="본관"><rect x="285" y="70" width="230" height="170" rx="6"/><text x="400" y="145">본관</text><text class="s" x="400" y="172">강의실 · 복도 · 측정실 · 옥상</text></g>
+      <g class="z" tabindex="0" role="button" data-z="arena" aria-label="훈련장"><ellipse cx="160" cy="250" rx="110" ry="96"/><text x="160" y="248">훈련장</text><text class="s" x="160" y="270">유리 돔 · 관람석</text></g>
+      <g class="z" tabindex="0" role="button" data-z="dorm" aria-label="기숙사"><rect x="590" y="70" width="160" height="140" rx="6"/><text x="670" y="138">기숙사</text><text class="s" x="670" y="160">2인 1실</text></g>
+      <g class="z" tabindex="0" role="button" data-z="cafe" aria-label="식당"><rect x="590" y="240" width="160" height="100" rx="6"/><text x="670" y="290">식당</text><text class="s" x="670" y="311">하루 세 끼</text></g>
+      <g class="z" tabindex="0" role="button" data-z="med" aria-label="의무실"><rect x="455" y="262" width="110" height="74" rx="6"/><text x="510" y="306">의무실</text></g>
+      <g class="z" tabindex="0" role="button" data-z="gate" aria-label="정문"><path class="b" d="M345 488 h110 v40 h-110z"/><text x="400" y="514">정문</text></g>
+      <text class="s" x="400" y="548">↓ 도심 방향</text>
+    </svg>
+    <div class="mp" id="mp"><div class="ph"><img id="mp-img" alt=""></div><div class="sb" id="mp-sb" role="tablist" aria-label="세부 장소"></div><div class="bd"><div class="kk" id="mp-k"></div><h3 id="mp-n"></h3><p id="mp-d"></p></div></div>
+  </div>
+  <h3 class="sub-h">City<small>도시 · 현역 팀 · 사건 현장</small></h3>
+  <div class="city" id="city"></div>
 </section>
 
 <section class="band" id="teams">
@@ -190,6 +360,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
   <div class="sec"><h2>Requiem<small>빌런 · 테러 조직 레퀴엠</small></h2><p>깨진 왕관 아래 모인 자들.</p></div>
   <div class="vnote"><b>“영웅은 등급표가 만든 상품이다.”</b><span>협회의 면허 체제를 부정하는 테러 조직. 방송탑, 협회 지부, 면허 심사장을 골라 무너뜨린다. 수장 퀸의 목적이 정말 체제의 붕괴인지는 아무도 모른다.</span></div>
   <div class="row" id="g-vill" style="--g:#c23a4c"></div>
+  <div class="classified" style="margin-top:22px"><b>ALERT LEVEL · 경보</b><p>레퀴엠의 다음 테러가 얼마나 가까운지 나타내는 게이지. 하루가 지날 때마다 오르고, 깨진 왕관 표식 목격이나 능력 소실 사고, 레퀴엠 인물과의 접촉이 있으면 더 크게 오른다. 잠잠 → 불온 → 고조 → 임박. 100이 되면 방송탑, 협회 지부, 면허 심사장, 아카데미 가운데 한 곳에서 테러가 터진다.</p></div>
 </section>
 
 <section class="band" id="rank">
@@ -202,10 +373,17 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
     <div><b>S</b><span>단독 재난 대응</span></div>
     <div><b>EX</b><span>국가 전략급. 공식 등록자 없음</span></div>
   </div>
-  <p class="note">나이·등급·MBTI·소개는 임시로 넣은 설정이에요.</p>
+  <div class="rules">
+    <div><b>두 등급 위는 못 이긴다</b><span>버티거나 도망치는 것이 한계다. B가 S를 쓰러뜨리는 일은 없다.</span></div>
+    <div><b>한 등급 차이는 뒤집을 수 있다</b><span>지형, 준비, 동료와의 연계. 전략이 등급을 넘는 유일한 방법이다.</span></div>
+    <div><b>등급은 잘 오르지 않는다</b><span>매년 9월 협회 재측정. 큰 공적이 있을 때만 임시 재심사가 열린다.</span></div>
+  </div>
+  <p class="note">나이·MBTI는 참고용 설정이에요.</p>
 </section>
 </main>
 <footer>HERO · ACADEMY — 세계 기록</footer>
+
+<div id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-n"><button class="x" id="pv-x" type="button" aria-label="닫기">×</button><div class="box"><img id="pv-img" alt=""><div class="tx"><div class="k" id="pv-k"></div><h4 id="pv-n"></h4><p id="pv-d"></p></div></div></div>
 
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="d-n">
   <button class="x" id="d-x" type="button" aria-label="닫기">×</button>
@@ -271,7 +449,39 @@ const show=k=>{const g=G.find(x=>x.k===k);const m=by(k);const L=m.find(c=>c.lead
  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));};
 show('seiun');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
-const A=["<b>속보</b> 도심 방송탑 인근 레퀴엠 표식 발견 — 아이언 하운드 출동","<b>공지</b> 히어로 아카데미 신입생 첫 실전 모의전 일정 발표","<b>현장</b> 솔라리스, 지하철 붕괴 현장 승객 214명 전원 구조","<b>경보</b> 항만 구역 원인 불명 능력 소실 사고 — 청운대 조사 중","<b>안내</b> 아카데미 모의전 관람석 사전 예약 마감 임박"];
+const A=["<b>공지</b> 각성 20년 히어로과 신입생 12명 입학 — 입학식 직후 훈련장에서 입학 모의전","<b>공지</b> 셋째 주 첫 2인 1조 실전 모의전 대진표 게시 예정","<b>속보</b> 도심 방송탑 인근 깨진 왕관 표식 발견 — 아이언 하운드 출동","<b>현장</b> 솔라리스, 지하철 붕괴 현장 승객 214명 전원 구조","<b>경보</b> 항만 구역 원인 불명 능력 소실 사고 — 청운대 조사 중","<b>안내</b> 5월 공개 시연회, 협회·언론 관람석 배정 시작"];
+
+const Z={
+ main:{k:"MAIN HALL",n:"본관",subs:[["L02","복도","흰 군복이 오가는 긴 복도. 게시판에 등급 공시와 모의전 대진표가 가장 먼저 붙는다."],["L03","강의실","1강의실. 오전 9시부터 12시까지 이론 수업. 유한설 교수는 커피가 없으면 수업을 시작하지 않는다."],["L05","측정실","본관 지하. 출력과 등급을 재는 곳. 매년 9월 협회 재측정이 여기서 열린다."],["L09","옥상","출입 금지라고 쓰여 있지만, 혼자 있고 싶은 생도는 늘 여기로 온다."]]},
+ arena:{k:"TRAINING ARENA",n:"훈련장",subs:[["L04","훈련장","유리 돔 아래 원형 경기장과 관람석. 오후 실기, 입학 모의전과 공식 결투가 모두 여기서 열린다. 저녁 7시부터 9시까지는 자율 훈련을 위해 개방된다."]]},
+ dorm:{k:"DORMITORY",n:"기숙사",subs:[["L06","기숙사","2인 1실. 히어로과 1학년은 같은 층을 쓴다. 밤 10시 통금 점호를 어기면 벌점."]]},
+ cafe:{k:"CAFETERIA",n:"식당",subs:[["L07","식당","하루 세 끼. 실기가 끝난 저녁 시간엔 모의전 이야기와 소문이 가장 빨리 도는 곳."]]},
+ med:{k:"INFIRMARY",n:"의무실",subs:[["L08","의무실","실기와 모의전 부상자가 실려 오는 곳. 큰 부상은 드물지만, 빈 침대가 있는 날도 드물다."]]},
+ gate:{k:"MAIN GATE",n:"정문",subs:[["L01","정문","등교와 외출을 확인하는 정문. 주말 외출은 여기서 학생증을 찍는다. 수석 인터뷰가 있는 날엔 기자들이 몰린다."]]}};
+let zk='main';const mpImg=document.getElementById('mp-img'),mpSb=document.getElementById('mp-sb');
+const setSub=(i)=>{const z=Z[zk],s2=z.subs[i];mpImg.src=s2[0]+'_t.webp?v=1';mpImg.alt=s2[1];document.getElementById('mp-k').textContent=z.k;document.getElementById('mp-n').textContent=z.subs.length>1?`${z.n} · ${s2[1]}`:z.n;document.getElementById('mp-d').textContent=s2[2];mpSb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));};
+const setZone=k=>{zk=k;const z=Z[k];mpSb.innerHTML=z.subs.length>1?z.subs.map((s2,i)=>`<button type="button" role="tab" data-i="${i}">${esc(s2[1])}</button>`).join(''):'';mpSb.style.display=z.subs.length>1?'flex':'none';document.querySelectorAll('.map .z').forEach(g=>g.classList.toggle('on',g.dataset.z===k));setSub(0);};
+document.querySelectorAll('.map .z').forEach(g=>{g.addEventListener('click',()=>setZone(g.dataset.z));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setZone(g.dataset.z)}})});
+mpSb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSub(+b.dataset.i)});
+setZone('main');
+const P=[
+ ["L11","도심","CITY","#3d8bff","협회 본부와 방송탑이 있는 도시 한가운데. 무면허 능력자의 싸움이 가장 자주 목격되는 곳."],
+ ["L10","협회 본부","ASSOCIATION","#3d8bff","면허 발급, 등급 측정, 출동 배정. 히어로 체제의 심장이자 레퀴엠의 표적."],
+ ["L12","방송탑 광장","BROADCAST TOWER","#3d8bff","18년, 레퀴엠의 첫 테러로 방송탑이 무너진 자리. 다시 세워진 탑 아래 광장."],
+ ["L14","지하철역","SUBWAY","#f0b84a","솔라리스가 붕괴 현장에서 승객 214명을 전원 구조한 역."],
+ ["L13","항만 구역","HARBOR","#5aa9e6","원인 불명의 능력 소실 사고가 일어난 곳. 청운대가 조사 중이다."],
+ ["L17","청운대 본부","SEIUN","#5aa9e6","사무라이 기동 팀의 거점. 인턴은 여기서 정찰과 분석을 배운다."],
+ ["L18","솔라리스 무대","SOLARIS","#f0b84a","아이돌 겸 마법소녀 팀의 무대. 리허설과 출동이 같은 날 겹치기도 한다."],
+ ["L19","아이언 하운드 격납고","IRON HOUND","#e04848","붉은 장갑 메카들이 대기하는 격납고. 레퀴엠 대응 출동이 가장 잦은 팀."],
+ ["L15","각성제","FESTIVAL · 6월","#c9a36a","첫 각성을 기념하는 축제. 아카데미가 시민에게 열리는 날."],
+ ["L16","붕괴 현장","DISASTER SITE","#c9a36a","구조 실무와 합동 구조 훈련이 재현하는 곳. 실제 출동은 훨씬 더 시끄럽다."],
+ ["L20","레퀴엠 아지트","CLASSIFIED","#c23a4c","위치 불명. 깨진 왕관이 걸린 곳이 있다는 보고만 남아 있다.",1]];
+document.getElementById('city').innerHTML=P.map((p,i)=>`<button type="button" class="pl${p[5]?' sec-x':''}" data-p="${i}" style="--c:${p[3]}"><div class="ph"><img loading="lazy" src="${p[0]}_t.webp?v=1" alt="${esc(p[1])}"></div><div class="bd"><b>${esc(p[1])}</b><span>${esc(p[4])}</span></div></button>`).join('');
+const pv=document.getElementById('pv');let pvLast=null;
+document.getElementById('city').addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;pvLast=b;const p=P[+b.dataset.p];pv.querySelector('.box').style.setProperty('--c',p[3]);document.getElementById('pv-img').src=p[0]+'.webp?v=1';document.getElementById('pv-img').alt=p[1];document.getElementById('pv-k').textContent=p[2];document.getElementById('pv-n').textContent=p[1];document.getElementById('pv-d').textContent=p[4];pv.classList.add('on');document.getElementById('pv-x').focus();});
+const pvClose=()=>{pv.classList.remove('on');if(pvLast)pvLast.focus()};
+document.getElementById('pv-x').addEventListener('click',pvClose);pv.addEventListener('click',e=>{if(e.target===pv)pvClose()});
+document.addEventListener('keydown',e=>{if(pv.classList.contains('on')&&e.key==='Escape')pvClose()});
 document.getElementById('run').innerHTML=[...A,...A].map(t=>`<span>${t}</span>`).join('');
 const colorOf=c=>{const g=G.find(x=>x.k===c.g);return g?g.c:c.g==='vil'?'#c23a4c':c.g==='fac'?'#c9a36a':'#e9eef6'};
 const groupName=c=>{const g=G.find(x=>x.k===c.g);return g?g.ko:c.g==='vil'?'레퀴엠':'히어로 아카데미'};
