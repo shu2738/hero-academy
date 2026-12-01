@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
 
 <main id="top">
 <section class="hero">
-  <img src="key.webp?v=6" alt="아카데미 수석 류세아">
+  <img src="key.webp?v=7" alt="아카데미 수석 류세아">
   <div class="t">
     <h1>Hero <i>·</i><br>Academy</h1>
     <p>능력이 곧 면허가 되는 시대. 히어로가 되고 싶다면, 먼저 이 학교를 졸업해야 한다.</p>
@@ -258,7 +258,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fr=e=>Math.max(0,EM.findIndex(x=>x[0]===e));
 const sprPos=e=>`0 ${fr(e)*100/(EM.length-1)}%`;
 const age=c=>c.a==="?"?"나이 불명":`${c.a}세`;
-const card=(c,lead,tag)=>`<button type="button" class="card${lead?' lead':''}" data-id="${c.id}"><div class="ph"><img loading="lazy" src="${c.id}_t.webp?v=6" alt="${esc(c.n)}"></div><div class="bd">${lead?`<div class="tagline">${tag}</div>`:''}<div class="nm">${esc(c.n)}</div><div class="rk">${esc(c.rk)}</div><div class="sub">${esc(c.role)} · ${esc(c.s)} ${age(c)}</div><div class="sub">${esc(c.mb)}</div><div class="ab"><b>${esc(c.ab)}</b> — ${esc(c.abd)}</div></div></button>`;
+const card=(c,lead,tag)=>`<button type="button" class="card${lead?' lead':''}" data-id="${c.id}"><div class="ph"><img loading="lazy" src="${c.id}_t.webp?v=7" alt="${esc(c.n)}"></div><div class="bd">${lead?`<div class="tagline">${tag}</div>`:''}<div class="nm">${esc(c.n)}</div><div class="rk">${esc(c.rk)}</div><div class="sub">${esc(c.role)} · ${esc(c.s)} ${age(c)}</div><div class="sub">${esc(c.mb)}</div><div class="ab"><b>${esc(c.ab)}</b> — ${esc(c.abd)}</div></div></button>`;
 const by=g=>C.filter(c=>c.g===g);
 document.getElementById('g-stu').innerHTML=by('stu').map(c=>card(c,c.lead,'ACADEMY TOP')).join('');
 document.getElementById('g-fac').innerHTML=by('fac').map(c=>card(c)).join('');
@@ -279,7 +279,7 @@ const dlg=document.getElementById('dlg'),box=document.getElementById('d-box'),im
 let ce='base';const setEmo=k=>{ce=k;const nm=EM.find(e=>e[0]===k)[1];im.style.backgroundPosition=sprPos(k);im.setAttribute('aria-label',`${cur.n} — ${nm}`);document.getElementById('d-cap').textContent=`${nm} · ${EM.findIndex(e=>e[0]===k)+1}/${EM.length}`;eb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.e===k?'true':'false'))};
 const emoStep=d=>{let i=EM.findIndex(e=>e[0]===ce);const fb2=eb.querySelector('button[data-e="fight"]');const skip=fb2&&fb2.style.display==='none';do{i=(i+d+EM.length)%EM.length}while(skip&&EM[i][0]==='fight');setEmo(EM[i][0])};
 const open=id=>{const c=C.find(x=>x.id===id);if(!c)return;cur=c;list=C.filter(x=>x.g===c.g);box.style.setProperty('--g',colorOf(c));
- im.style.backgroundImage=`url(${c.id}.webp?v=6)`;const fb=document.getElementById('d-form');if(fb){fb.innerHTML=c.alt?`<button type="button" data-f="${c.id}" aria-selected="true">변신 후</button><button type="button" data-f="${c.alt}" aria-selected="false">변신 전</button>`:'';fb.style.display=c.alt?'flex':'none';}eb.innerHTML=EM.map(e=>`<button type="button" role="tab" data-e="${e[0]}">${e[1]}</button>`).join('');setEmo('base');
+ im.style.backgroundImage=`url(${c.id}.webp?v=7)`;const fb=document.getElementById('d-form');if(fb){fb.innerHTML=c.alt?`<button type="button" data-f="${c.id}" aria-selected="true">변신 후</button><button type="button" data-f="${c.alt}" aria-selected="false">변신 전</button>`:'';fb.style.display=c.alt?'flex':'none';}eb.innerHTML=EM.map(e=>`<button type="button" role="tab" data-e="${e[0]}">${e[1]}</button>`).join('');setEmo('base');
  document.getElementById('d-n').textContent=c.n;
  document.getElementById('d-m').textContent=`${groupName(c)} · ${c.role}`;
  document.getElementById('d-d').textContent=c.d;
@@ -287,7 +287,7 @@ const open=id=>{const c=C.find(x=>x.id===id);if(!c)return;cur=c;list=C.filter(x=
  dlg.classList.add('on');box.scrollTop=0;document.getElementById('d-x').focus();};
 const step=d=>{const i=list.indexOf(cur);open(list[(i+d+list.length)%list.length].id)};
 const close=()=>{dlg.classList.remove('on');if(last)last.focus()};
-document.getElementById('d-form')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;im.style.backgroundImage=`url(${b.dataset.f}.webp?v=6)`;const pre=b.dataset.f!==cur.id;const fb2=eb.querySelector('button[data-e="fight"]');if(fb2)fb2.style.display=pre?'none':'';if(pre&&ce==='fight')setEmo('base');document.querySelectorAll('#d-form button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));});
+document.getElementById('d-form')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;im.style.backgroundImage=`url(${b.dataset.f}.webp?v=7)`;const pre=b.dataset.f!==cur.id;const fb2=eb.querySelector('button[data-e="fight"]');if(fb2)fb2.style.display=pre?'none':'';if(pre&&ce==='fight')setEmo('base');document.querySelectorAll('#d-form button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));});
 eb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setEmo(b.dataset.e)});
 document.getElementById('d-pv').addEventListener('click',()=>emoStep(-1));
 document.getElementById('d-nx').addEventListener('click',()=>emoStep(1));
